@@ -1,24 +1,26 @@
-package db
+package database
 
 import (
-	"database/sql"
-	"log"
-
-	_ "github.com/lib/pq"
+    "fmt"
+    "os"
+    "gorm.io/driver/postgres"
+    "gorm.io/gorm"
 )
 
-// DB is the global connection pool (shared package; services can import)
-var DB *sql.DB
+// ConnectPostgres connects to the Postgres DB using env vars
+func ConnectPostgres() (*gorm.DB, error) {
+    dsn := fmt.Sprintf(
+        "host=%s user=%s password=%s dbname=%s port=%s sslmode=disable TimeZone=UTC",
+        os.Getenv("DB_HOST"),
+        os.Getenv("DB_USER"),
+        os.Getenv("DB_PASSWORD"),
+        os.Getenv("DB_NAME"),
+        os.Getenv("DB_PORT"),
+    )
+    return gorm.Open(postgres.Open(dsn), &gorm.Config{})
+}
 
-func Init(dsn string) error {
-	var err error
-	DB, err = sql.Open("postgres", dsn)
-	if err != nil {
-		return err
-	}
-	if err := DB.Ping(); err != nil {
-		return err
-	}
-	log.Println("postgres connected")
-	return nil
+// MigrateModels runs migrations for all provided models
+func MigrateModels(db *gorm.DB, models ...interface{}) error {
+    return db.AutoMigrate(models...)
 }

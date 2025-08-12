@@ -1,0 +1,15 @@
+# Go
+/bin/
+/vendor/
+*.exe
+*.log
+*.env
+.DS_Store
+
+# Docker
+**/node_modules
+**/.dockerignore
+
+# IDEs
+.vscode/
+.idea/

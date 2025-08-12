@@ -1,4 +1,22 @@
+default: &default
+  host: ${DB_HOST}
+  port: ${DB_PORT}
+  user: ${DB_USER}
+  password: ${DB_PASSWORD}
+  sslmode: ${DB_SSLMODE}
+
 development:
-  adapter: postgresql
-  host: localhost
-  database: levpay_dev
+  user-service:
+    <<: *default
+    dbname: ${USER_DB_NAME}
+  wallet-service:
+    <<: *default
+    dbname: ${WALLET_DB_NAME}
+  transaction-service:
+    <<: *default
+    dbname: ${TRANSACTION_DB_NAME}
+
+test:
+  user-service:
+    <<: *default
+    dbname: levpay_user_test
